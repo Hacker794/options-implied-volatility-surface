@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from scipy.interpolate import griddata
+from src.surface import interpolate_iv
 
 
 if __name__ == "__main__":
@@ -62,13 +62,9 @@ if __name__ == "__main__":
             np.linspace(y.min(), y.max(), 60)
         )
 
-        grid_z = griddata(
-            coordinates,
-            z,
-            (grid_x, grid_y),
-            method="linear",
-            rescale=True
-        )
+        query = np.column_stack((grid_x.ravel(), grid_y.ravel()))
+        grid_z = interpolate_iv(coordinates, z / 100, query)
+        grid_z = grid_z.reshape(grid_x.shape) * 100
 
         ax = fig.add_subplot(1, 2, panel, projection="3d")
 
