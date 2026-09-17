@@ -93,6 +93,9 @@ def calculate_time_to_expiry(expiry):
     return days_to_expiry / 365.0
 
 def calculate_row_iv(row, option_type, S, T, r):
+    # A bad selector is a programming error, not a rejected market quote.
+    if option_type not in ("call", "put"):
+        raise ValueError("Invalid option type. Must be 'call' or 'put'.")
     try:
         if option_type == "call":
             return implied_volatility_call(
